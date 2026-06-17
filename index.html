@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task manager</title>
+    <link rel="stylesheet" href="taskManager.css">
+</head>
+
+<body>
+    <div id="overlay-container">
+
+        <form id="overlay-form">
+            <input id="overlay-input" type="text" placeholder="Edit your task">
+            <input type="submit" value="Edit">
+        </form>
+    </div>
+
+    <div id="container">
+
+
+        <form id="main-form">
+            <input id="task-input" type="text" placeholder="Enter your task">
+            <select id="category">
+                <option value="General">General</option>
+                <option value="Study">Study</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+            </select>
+            <button type="submit" id="add-task">Add task</button>
+        </form>
+        <!-- <div data-task-id="0" class="task-card">
+            <p>Complete DOM assignment</p>
+            <button>Done</button>
+        </div> -->
+    </div>
+    <script src="taskManager.js"></script>
+</body>
+
+</html>
