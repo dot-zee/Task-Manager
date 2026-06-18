@@ -6,12 +6,35 @@ let overlayInp = document.querySelector("#overlay-input");
 let mainform = document.querySelector("#main-form");
 let inp = document.querySelector("#task-input");
 let select = document.querySelector("select");
+let themeToggle = document.querySelector("#theme-toggle");
 
 let taskIdCounter = 1;
 let taskStatus = "Incomplete";
 
 // GLOBAL STATE: Keep track of which card is actively being edited
 let currentTaskCard = null;
+
+function setTheme(theme) {
+  let isLightTheme = theme === "light";
+
+  document.body.classList.toggle("light-theme", isLightTheme);
+  themeToggle.textContent = isLightTheme ? "\u263e" : "\u2600";
+  themeToggle.setAttribute(
+    "aria-label",
+    isLightTheme ? "Switch to dark theme" : "Switch to light theme"
+  );
+  localStorage.setItem("theme", theme);
+}
+
+setTheme(localStorage.getItem("theme") || "dark");
+
+themeToggle.addEventListener("click", () => {
+  let nextTheme = document.body.classList.contains("light-theme")
+    ? "dark"
+    : "light";
+
+  setTheme(nextTheme);
+});
 
 mainform.addEventListener("submit", (events) => {
   events.preventDefault();
